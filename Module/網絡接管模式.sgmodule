@@ -10,6 +10,8 @@ include-local-networks = false
 include-apns = true
 # 𖦝𖦝𖦝𖦝️𖦝️𖦝️𖦝𖦝𖦝𖦝️接管蜂窩數據網絡
 include-cellular-services = true
+# 𖦝𖦝𖦝𖦝️𖦝️𖦝️𖦝𖦝𖦝𖦝️接管設備通信
+include-device-communication = true
 
 [Rule]
 RULE-SET,https://raw.githubusercontent.com/ConsHorGod/Surge/refs/heads/main/RULESET/iOS_PUSH.list,系統通知,no-resolve // 系統通知
