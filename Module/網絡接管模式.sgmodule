@@ -1,5 +1,5 @@
-#!name=網絡接管模式
-#!desc=修改Surge對網絡接管的模式
+#!name=網絡接管模式+系统通知
+#!desc=修改Surge對網絡接管的模式和系统通知分流
 
 [General]
 # 𖦝𖦝𖦝𖦝️𖦝️𖦝️𖦝𖦝𖦝𖦝️接管所有網絡服務(總開關…可能會對系統造成嚴重副作用)
@@ -10,3 +10,6 @@ include-local-networks = false
 include-apns = true
 # 𖦝𖦝𖦝𖦝️𖦝️𖦝️𖦝𖦝𖦝𖦝️接管蜂窩數據網絡
 include-cellular-services = true
+
+[Rule]
+RULE-SET,https://raw.githubusercontent.com/ConsHorGod/Surge/refs/heads/main/RULESET/iOS_PUSH.list,系統通知,no-resolve // 系統通知
