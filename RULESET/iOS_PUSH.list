@@ -1,4 +1,5 @@
-DOMAIN-KEYWORD,push.apple.com // 系統通知
+DOMAIN-SUFFIX,push.apple.com // 系統通知
+DOMAIN-SUFFIX,push.apple.com.cn // 系統通知
 DOMAIN-KEYWORD,akadns.net // 系統通知
 DOMAIN-KEYWORD,apple.com.edgekey.net // 系統通知
 IP-CIDR,17.0.0.0/8 // 系統通知
