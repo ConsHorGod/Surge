@@ -1,7 +1,48 @@
-DOMAIN,msmp.abchina.com.cn // 排除農業銀行
+DOMAIN-msmp.abchina.com.cn // 排除農業銀行
 DOMAIN-KEYWORD,bds.snssdk.com // 抖音
 DOMAIN-KEYWORD,p3.pstatp.com // 抖音
 DOMAIN-SUFFIX,px.effirst.com // 岳鹰监控
-DOMAIN,stun.services.mozilla.com // 未知域名
+DOMAIN-stun.services.mozilla.com // 未知域名
 DOMAIN-SUFFIX,app-ads-services.com // Google廣告
 DOMAIN-SUFFIX,tanx.com // 阿里巴巴广告平台
+DOMAIN-msmp.abchina.com.cn #排除農業銀行
+DOMAIN-SUFFIX,px.effirst.com #岳鹰监控
+DOMAIN-stun.services.mozilla.com #未知域名
+DOMAIN-SUFFIX,app-ads-services.com #Google廣告
+DOMAIN-SUFFIX,tanx.com #阿里巴巴广告平台
+DOMAIN-KEYWORD,bds.snssdk.com #抖音
+DOMAIN-KEYWORD,p3.pstatp.com #抖音
+DOMAIN-SUFFIX,facebookma.cn #facebook未知域名
+DOMAIN-SUFFIX,atdmt.com #拦截广告追踪相关请求
+DOMAIN-SUFFIX,staticxx.facebook.com #Facebook相关静态资源请求
+#=====抖音广告入口=====
+DOMAIN-SUFFIX,ad.douyin.com
+DOMAIN-SUFFIX,pangoliN-sdk-toutiao.com
+DOMAIN-SUFFIX,pangoliN-sdk-toutiao-b.com
+DOMAIN-SUFFIX,pangoliN-sdk-toutiao1.com
+DOMAIN-SUFFIX,pangoliN-dsp-toutiao.com
+DOMAIN-SUFFIX,pangoliN-dsp-toutiao-b.com
+DOMAIN-SUFFIX,panplayable-toutiao.com
+DOMAIN-SUFFIX,panplayable-toutiao-b.com
+DOMAIN-SUFFIX,pglstatp-toutiao.com
+DOMAIN-SUFFIX,pglstatp-toutiao-b.com
+DOMAIN-SUFFIX,pglstatp-sdk-toutiao.com
+DOMAIN-SUFFIX,pglstatp-snssdk-toutiao.com
+DOMAIN-zlink.ugsdk.cn
+DOMAIN-p3-ad-sign.byteimg.com
+DOMAIN-p6-ad-sign.byteimg.com
+DOMAIN-p9-ad-sign.byteimg.com
+DOMAIN-ads3-normal.zijieapi.com
+DOMAIN-ads3-normal-hl.zijieapi.com
+DOMAIN-ads5-normal.zijieapi.com
+DOMAIN-ads5-normal-hl.zijieapi.com
+#===== Telegram 屏蔽QUIC，强制TCP（避免UDP被限速）=====
+AND,((DOMAIN-SUFFIX,telegram.org),(NETWORK,UDP))
+AND,((DOMAIN-SUFFIX,t.me),(NETWORK,UDP))
+AND,((DOMAIN-SUFFIX,telegram-cdn.org),(NETWORK,UDP))
+AND,((DOMAIN-SUFFIX,cdN-telegram.org),(NETWORK,UDP)),REJECT-DROP
+AND,((DOMAIN-SUFFIX,telesco.pe),(NETWORK,UDP))
+AND,((IP-CIDR,91.108.0.0/16),(NETWORK,UDP))
+AND,((IP-CIDR,149.154.160.0/20),(NETWORK,UDP))
+AND,((IP-CIDR,5.28.192.0/18),(NETWORK,UDP))
+AND,((IP-CIDR,109.239.140.0/24),(NETWORK,UDP))
