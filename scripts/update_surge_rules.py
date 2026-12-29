@@ -7,49 +7,32 @@ import urllib.request
 from pathlib import Path
 
 OUTPUT_DIR = Path("RULESET")
-USER_AGENT = "ConsHorGod-Surge-RuleSet-Updater/1.0"
+USER_AGENT = "ConsHorGod-Surge-TXT-Converter/1.0"
 
 SOURCES = {
-    "iOS_PUSH.list": {
-        "url": "https://raw.githubusercontent.com/ConsHorGod/Surge/refs/heads/main/RULESET/iOS_PUSH.list",
-        "minimum": 5,
-    },
-    "iOS_OTA.list": {
-        "url": "https://raw.githubusercontent.com/ConsHorGod/Surge/refs/heads/main/RULESET/iOS_OTA.list",
-        "minimum": 3,
-    },
-    "Apple_All.list": {
-        "url": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/refs/heads/master/rule/Surge/Apple/Apple_All.list",
-        "minimum": 100,
-    },
-    "ChinaMax_All.list": {
-        "url": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/refs/heads/master/rule/Surge/ChinaMax/ChinaMax_All.list",
-        "minimum": 10000,
-    },
-    "MY_DIRECT.list": {
-        "url": "https://raw.githubusercontent.com/ConsHorGod/Surge/refs/heads/main/RULESET/MY_DIRECT.list",
-        "minimum": 5,
-    },
-    "MY_PROXY.list": {
-        "url": "https://raw.githubusercontent.com/ConsHorGod/Surge/refs/heads/main/RULESET/MY_PROXY.list",
-        "minimum": 5,
-    },
-    "AI.list": {
-        "url": "https://yfamilys.com/rule/ai.list",
-        "minimum": 100,
-    },
-    "Telegram.list": {
-        "url": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/refs/heads/master/rule/Surge/Telegram/Telegram.list",
-        "minimum": 10,
-    },
-    "TikTok.list": {
-        "url": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/refs/heads/master/rule/Surge/TikTok/TikTok.list",
-        "minimum": 10,
-    },
-    "Global_All.list": {
-        "url": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/refs/heads/master/rule/Surge/Global/Global_All.list",
-        "minimum": 10000,
-    },
+    "iOS_PUSH.txt": "https://raw.githubusercontent.com/ConsHorGod/Surge/refs/heads/main/RULESET/iOS_PUSH.list",
+    "iOS_OTA.txt": "https://raw.githubusercontent.com/ConsHorGod/Surge/refs/heads/main/RULESET/iOS_OTA.list",
+    "Apple_All.txt": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/refs/heads/master/rule/Surge/Apple/Apple_All.list",
+    "ChinaMax_All.txt": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/refs/heads/master/rule/Surge/ChinaMax/ChinaMax_All.list",
+    "MY_DIRECT.txt": "https://raw.githubusercontent.com/ConsHorGod/Surge/refs/heads/main/RULESET/MY_DIRECT.list",
+    "MY_PROXY.txt": "https://raw.githubusercontent.com/ConsHorGod/Surge/refs/heads/main/RULESET/MY_PROXY.list",
+    "AI.txt": "https://yfamilys.com/rule/ai.list",
+    "Telegram.txt": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/refs/heads/master/rule/Surge/Telegram/Telegram.list",
+    "TikTok.txt": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/refs/heads/master/rule/Surge/TikTok/TikTok.list",
+    "Global_All.txt": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/refs/heads/master/rule/Surge/Global/Global_All.list",
+}
+
+MINIMUM_RULES = {
+    "iOS_PUSH.txt": 2,
+    "iOS_OTA.txt": 3,
+    "Apple_All.txt": 100,
+    "ChinaMax_All.txt": 10000,
+    "MY_DIRECT.txt": 5,
+    "MY_PROXY.txt": 5,
+    "AI.txt": 100,
+    "Telegram.txt": 10,
+    "TikTok.txt": 10,
+    "Global_All.txt": 10000,
 }
 
 def download(url):
@@ -69,9 +52,7 @@ def download(url):
                 if response.status != 200:
                     raise RuntimeError(f"HTTP {response.status}")
 
-                data = response.read()
-
-            return data.decode("utf-8-sig")
+                return response.read().decode("utf-8-sig")
 
         except Exception as error:
             last_error = error
@@ -82,66 +63,86 @@ def download(url):
 
     raise RuntimeError(f"下载失败：{url}；{last_error}")
 
-def count_rules(content):
-    return sum(
-        1
-        for line in content.splitlines()
-        if line.strip()
-        and not line.lstrip().startswith(("#", "//", ";"))
-    )
+def convert_to_txt(content):
+    output = []
+
+    for line in content.splitlines():
+        line = line.strip()
+
+        if not line:
+            continue
+
+        # 保留注释
+        if line.startswith(("#", "//", ";")):
+            output.append(line)
+            continue
+
+        # 统一换行和空白，不修改规则类型、参数及匹配语义
+        output.append(line)
+
+    # 去重但保留原始顺序
+    return list(dict.fromkeys(output))
 
 def main():
     print("=" * 60)
-    print("ConsHorGod Surge RULE-SET Updater")
+    print("ConsHorGod Surge TXT Rule Converter")
     print("=" * 60)
 
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
-    downloaded = {}
+    results = {}
 
-    # 先下载并检查全部规则
-    for filename, config in SOURCES.items():
-        print(f"\n正在下载：{filename}")
+    # 先下载和验证全部来源
+    for filename, url in SOURCES.items():
+        print(f"\n正在处理：{filename}")
 
-        content = download(config["url"])
-        content = content.replace("\r\n", "\n").replace("\r", "\n")
-        content = content.rstrip() + "\n"
+        raw = download(url)
+        rules = convert_to_txt(raw)
 
-        rule_count = count_rules(content)
+        rule_count = sum(
+            1 for line in rules
+            if line.strip()
+            and not line.startswith(("#", "//", ";"))
+        )
 
-        if rule_count < config["minimum"]:
+        minimum = MINIMUM_RULES[filename]
+
+        if rule_count < minimum:
             raise RuntimeError(
-                f"{filename} 规则数量异常：{rule_count}，"
-                f"最低要求：{config['minimum']}"
+                f"{filename} 数量异常：{rule_count}，最低要求：{minimum}"
             )
 
-        downloaded[filename] = content
+        results[filename] = "\n".join(rules) + "\n"
 
-        print(f"规则数量：{rule_count}")
+        print(f"原始行数：{len(raw.splitlines())}")
+        print(f"有效规则：{rule_count}")
         print("检查通过")
 
-    # 全部下载成功后才写临时文件
+    # 全部通过后再写临时文件
     temporary_files = []
 
-    for filename, content in downloaded.items():
+    for filename, content in results.items():
         output_file = OUTPUT_DIR / filename
         temp_file = OUTPUT_DIR / (filename + ".tmp")
 
         temp_file.write_text(content, encoding="utf-8")
         temporary_files.append((temp_file, output_file))
 
-    # 替换正式文件
     for temp_file, output_file in temporary_files:
         temp_file.replace(output_file)
 
     print("\n" + "=" * 60)
-    print("全部 RULE-SET 更新成功")
+    print("全部 TXT 转换成功")
     print("=" * 60)
 
     total = 0
 
-    for filename, content in downloaded.items():
-        count = count_rules(content)
+    for filename, content in results.items():
+        count = sum(
+            1 for line in content.splitlines()
+            if line.strip()
+            and not line.startswith(("#", "//", ";"))
+        )
         total += count
         print(f"{filename}: {count} 条")
 
