@@ -1,0 +1,88 @@
+
+name: Update Surge TXT Rules
+
+on:
+  schedule:
+    - cron: "17 22 * * *"
+
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: surge-txt-update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Check repository files
+        run: |
+          echo "Repository directory:"
+          pwd
+
+          echo "Checking converter:"
+          test -f scripts/convert_domains.py
+
+          echo "Converter found:"
+          ls -lh scripts/convert_domains.py
+
+          echo "Checking RULESET directory:"
+          mkdir -p RULESET
+          ls -la RULESET
+
+      - name: Convert all sources to TXT
+        run: |
+          python scripts/convert_domains.py
+
+      - name: Verify generated TXT files
+        run: |
+          set -e
+
+          test -s RULESET/iOS_PUSH.txt
+          test -s RULESET/iOS_OTA.txt
+          test -s RULESET/Apple_All.txt
+          test -s RULESET/ChinaMax_All.txt
+          test -s RULESET/MY_DIRECT.txt
+          test -s RULESET/MY_PROXY.txt
+          test -s RULESET/AI.txt
+          test -s RULESET/Telegram.txt
+          test -s RULESET/TikTok.txt
+          test -s RULESET/Global_All.txt
+
+          echo "All 10 TXT files verified."
+
+      - name: Commit updated TXT files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add RULESET/iOS_PUSH.txt
+          git add RULESET/iOS_OTA.txt
+          git add RULESET/Apple_All.txt
+          git add RULESET/ChinaMax_All.txt
+          git add RULESET/MY_DIRECT.txt
+          git add RULESET/MY_PROXY.txt
+          git add RULESET/AI.txt
+          git add RULESET/Telegram.txt
+          git add RULESET/TikTok.txt
+          git add RULESET/Global_All.txt
+
+          if git diff --cached --quiet; then
+            echo "No changes detected."
+            exit 0
+          fi
+
+          git commit -m "Update Surge TXT Rules"
+          git push
