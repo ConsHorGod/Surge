@@ -1,25 +1,47 @@
 
 #!/usr/bin/env python3
+
 import ipaddress
 import re
 import sys
 import urllib.request
 from pathlib import Path
 
-# 原始规则地址
-SOURCE_URL = (
-    "https://raw.githubusercontent.com/blackmatrix7/"
-    "ios_rule_script/refs/heads/master/"
-    "rule/Surge/ChinaMax/ChinaMax_Domain.list"
-)
+# ==================================================
+# 基础设置
+# ==================================================
 
-# 输出位置
-OUTPUT_FILE = Path("RULESET/ChinaMax_Domain.txt")
+OUTPUT_DIR = Path("RULESET")
 
-# 最低有效域名数量，防止异常数据覆盖旧文件
-MIN_DOMAINS = 10000
+USER_AGENT = "ConsHorGod-Surge-Domain-Updater/1.0"
 
-# 域名格式验证
+SOURCES = {
+    "ChinaMax_Domain.txt": {
+        "url": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/refs/heads/master/rule/Surge/ChinaMax/ChinaMax_Domain.list",
+        "min_domains": 10000,
+    },
+    "Global_Domain.txt": {
+        "url": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/refs/heads/master/rule/Surge/Global/Global_Domain.list",
+        "min_domains": 10000,
+    },
+    "Apple_All.txt": {
+        "url": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/refs/heads/master/rule/Surge/Apple/Apple_All.list",
+        "min_domains": 100,
+    },
+    "MY_DIRECT.txt": {
+        "url": "https://raw.githubusercontent.com/ConsHorGod/Surge/refs/heads/main/RULESET/MY_DIRECT.list",
+        "min_domains": 1,
+    },
+    "MY_PROXY.txt": {
+        "url": "https://raw.githubusercontent.com/ConsHorGod/Surge/refs/heads/main/RULESET/MY_PROXY.list",
+        "min_domains": 1,
+    },
+}
+
+# ==================================================
+# 域名验证
+# ==================================================
+
 DOMAIN_LABEL = re.compile(
     r"^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$"
 )
@@ -42,128 +64,248 @@ def valid_domain(domain):
 
     labels = domain.split(".")
 
-    if len(labels) < 2:
+    if not all(DOMAIN_LABEL.fullmatch(x) for x in labels):
         return False
 
-    return all(
-        DOMAIN_LABEL.fullmatch(label)
-        for label in labels
-    )
+    return True
 
 
-def download_source():
+# ==================================================
+# 下载规则
+# ==================================================
+
+def download_source(url):
     request = urllib.request.Request(
-        SOURCE_URL,
+        url,
         headers={
-            "User-Agent": "ConsHorGod-Surge-ChinaMax-Updater"
+            "User-Agent": USER_AGENT
         }
     )
 
-    with urllib.request.urlopen(request, timeout=120) as response:
+    with urllib.request.urlopen(
+        request,
+        timeout=120
+    ) as response:
+
         if response.status != 200:
             raise RuntimeError(
-                f"下载失败，HTTP 状态码：{response.status}"
+                f"HTTP 下载失败：{response.status}"
             )
 
-        content = response.read()
+        data = response.read()
 
-    return content.decode("utf-8-sig")
+    return data.decode("utf-8-sig")
 
 
-def convert_domains(raw_text):
+# ==================================================
+# 提取域名
+# ==================================================
+
+def extract_domains(raw_text):
     domains = set()
 
+    stats = {
+        "DOMAIN": 0,
+        "DOMAIN-SUFFIX": 0,
+        "DOMAIN-KEYWORD": 0,
+        "OTHER": 0,
+        "INVALID": 0,
+    }
+
     for original_line in raw_text.splitlines():
+
         line = original_line.strip()
 
+        # 跳过空行和注释
         if not line or line.startswith("#"):
             continue
 
-        # 兼容 DOMAIN、DOMAIN-SUFFIX 等 Surge 规则格式
-        parts = [part.strip() for part in line.split(",")]
+        # 删除行内注释
+        line = line.split("//", 1)[0].strip()
 
-        if len(parts) >= 2:
-            rule_type = parts[0].upper()
+        if not line:
+            continue
 
-            if rule_type in ("DOMAIN", "DOMAIN-SUFFIX"):
-                domain = parts[1]
-            else:
+        parts = [
+            item.strip()
+            for item in line.split(",")
+        ]
+
+        rule_type = parts[0].upper()
+
+        if rule_type in (
+            "DOMAIN",
+            "DOMAIN-SUFFIX"
+        ):
+            if len(parts) < 2:
+                stats["INVALID"] += 1
                 continue
-        else:
-            # 兼容原始文件的纯域名及 .example.com 格式
+
+            domain = parts[1]
+
+            stats[rule_type] += 1
+
+        elif rule_type == "DOMAIN-KEYWORD":
+
+            # 关键词不是完整域名，不能转换成 DOMAIN-SET
+            stats["DOMAIN-KEYWORD"] += 1
+            continue
+
+        elif len(parts) == 1:
+
+            # 兼容 .example.com 和 example.com
             domain = line
 
+        else:
+
+            # 跳过 IP、端口、进程及其他规则
+            stats["OTHER"] += 1
+            continue
+
+        # 规范化
         domain = domain.strip().lower()
 
-        # 删除域名前缀点
-        domain = domain.lstrip(".")
-
-        # 去除末尾点
-        domain = domain.rstrip(".")
+        # 删除前置点和末尾点
+        domain = domain.lstrip(".").rstrip(".")
 
         if valid_domain(domain):
             domains.add(domain)
+        else:
+            stats["INVALID"] += 1
 
-    return domains
+    return domains, stats
 
 
-def save_domains(domains):
-    if len(domains) < MIN_DOMAINS:
-        raise RuntimeError(
-            f"有效域名数量异常：{len(domains)}，"
-            f"最低要求：{MIN_DOMAINS}，拒绝覆盖旧文件。"
-        )
+# ==================================================
+# 主程序
+# ==================================================
 
-    OUTPUT_FILE.parent.mkdir(
+def main():
+
+    OUTPUT_DIR.mkdir(
         parents=True,
         exist_ok=True
     )
 
-    content = "\n".join(sorted(domains)) + "\n"
+    results = {}
 
-    temp_file = OUTPUT_FILE.with_name(
-        OUTPUT_FILE.name + ".tmp"
-    )
+    print("=" * 55)
+    print("ConsHorGod Surge Domain Converter")
+    print("=" * 55)
 
-    temp_file.write_text(
-        content,
-        encoding="utf-8"
-    )
+    # 先下载和检查全部来源，不提前覆盖任何旧文件
+    for filename, config in SOURCES.items():
 
-    temp_file.replace(OUTPUT_FILE)
+        print(f"\n正在处理：{filename}")
 
+        raw_text = download_source(
+            config["url"]
+        )
 
-def main():
-    print("开始下载 ChinaMax 域名规则...")
+        domains, stats = extract_domains(
+            raw_text
+        )
 
-    raw_text = download_source()
+        minimum = config["min_domains"]
 
-    print(
-        f"下载完成，原始数据："
-        f"{len(raw_text.splitlines())} 行"
-    )
+        if len(domains) < minimum:
+            raise RuntimeError(
+                f"{filename} 域名数量异常："
+                f"{len(domains)}，最低要求：{minimum}"
+            )
 
-    print("开始提取和验证域名...")
+        results[filename] = {
+            "domains": sorted(domains),
+            "stats": stats,
+            "raw_lines": len(raw_text.splitlines()),
+        }
 
-    domains = convert_domains(raw_text)
+        print(
+            f"原始行数：{len(raw_text.splitlines())}"
+        )
 
-    print(
-        f"有效域名数量：{len(domains)}"
-    )
+        print(
+            f"有效域名：{len(domains)}"
+        )
 
-    save_domains(domains)
+        print(
+            f"DOMAIN：{stats['DOMAIN']}"
+        )
 
-    print("转换成功！")
-    print(f"输出文件：{OUTPUT_FILE}")
-    print(f"最终域名数量：{len(domains)}")
+        print(
+            f"DOMAIN-SUFFIX：{stats['DOMAIN-SUFFIX']}"
+        )
+
+        print(
+            f"跳过关键词：{stats['DOMAIN-KEYWORD']}"
+        )
+
+        print(
+            f"跳过其他规则：{stats['OTHER']}"
+        )
+
+    # 全部来源通过检查后才开始写入
+    temporary_files = []
+
+    for filename, result in results.items():
+
+        output_file = OUTPUT_DIR / filename
+
+        temp_file = OUTPUT_DIR / (
+            filename + ".tmp"
+        )
+
+        content = "\n".join(
+            result["domains"]
+        ) + "\n"
+
+        temp_file.write_text(
+            content,
+            encoding="utf-8"
+        )
+
+        temporary_files.append(
+            (temp_file, output_file)
+        )
+
+    # 替换正式文件
+    for temp_file, output_file in temporary_files:
+
+        temp_file.replace(output_file)
+
+    # 汇总
+    print("\n" + "=" * 55)
+    print("全部转换成功！")
+    print("=" * 55)
+
+    total = 0
+
+    for filename, result in results.items():
+
+        count = len(result["domains"])
+
+        total += count
+
+        print(
+            f"{filename}: {count} 个域名"
+        )
+
+    print("-" * 55)
+    print(f"总计：{total} 个域名")
+    print(f"输出目录：{OUTPUT_DIR}")
+    print("=" * 55)
 
 
 if __name__ == "__main__":
+
     try:
         main()
+
     except Exception as error:
+
         print(
-            f"ERROR: {error}",
+            f"\n转换失败：{error}",
             file=sys.stderr
         )
+
         sys.exit(1)
