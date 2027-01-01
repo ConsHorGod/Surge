@@ -12,123 +12,6 @@ DOMAIN-KEYWORD,3322 //3322DDNS
 DOMAIN-SUFFIX,dsmynas.com // 群晖域名
 DOMAIN-SUFFIX,asuscomm.com // 路由器
 DOMAIN-SUFFIX,synology.com //群晖
-
-DOMAIN-KEYWORD,apple.com // 蘋果
-DOMAIN-KEYWORD,apple.cn // 蘋果
-DOMAIN-KEYWORD,icloud // 蘋果
-DOMAIN-KEYWORD,mzstatic // 蘋果
-DOMAIN-KEYWORD,ampaeservices.com // 蘋果
-DOMAIN-KEYWORD,aaplimg // 蘋果
-DOMAIN-KEYWORD,cdn-apple // 蘋果
-DOMAIN-KEYWORD,apple-dns // 蘋果
-DOMAIN-KEYWORD,apple-cloudkit // 蘋果
-DOMAIN-KEYWORD,apple-mapkit // 蘋果
-DOMAIN-KEYWORD,itunes // 蘋果
-DOMAIN-KEYWORD,appstore // 蘋果
-
-DOMAIN-KEYWORD,bytedance // 字節跳動
-DOMAIN-KEYWORD,zijieapi // 字節跳動
-DOMAIN-KEYWORD,snssdk // 字節跳動
-DOMAIN-KEYWORD,pstatp // 字節跳動
-DOMAIN-KEYWORD,bytecdn // 字節跳動
-DOMAIN-KEYWORD,byteimg // 字節跳動
-DOMAIN-KEYWORD,zjcdn // 字節跳動
-DOMAIN-KEYWORD,toutiao // 字節跳動
-DOMAIN-KEYWORD,xigua // 字節跳動
-DOMAIN-KEYWORD,feishu // 字節跳動
-DOMAIN-KEYWORD,doubao // 字節跳動
-DOMAIN-KEYWORD,volcengine // 字節跳動
-DOMAIN-KEYWORD,douyin // 抖音
-DOMAIN-KEYWORD,amemv // 抖音
-DOMAIN-KEYWORD,aweme // 抖音
-
-DOMAIN-KEYWORD,tencent // 騰訊
-DOMAIN-KEYWORD,gtimg // 騰訊
-DOMAIN-KEYWORD,qpic // 騰訊
-DOMAIN-KEYWORD,qlogo // 騰訊
-DOMAIN-KEYWORD,qcloud // 騰訊
-DOMAIN-KEYWORD,dnspod // 騰訊
-
-DOMAIN-KEYWORD,weixin // 微信
-DOMAIN-KEYWORD,wechat // 微信
-DOMAIN-KEYWORD,wx.qq.com // 微信
-DOMAIN-KEYWORD,tenpay // 微信
-DOMAIN-KEYWORD,gtimg // 微信
-DOMAIN-KEYWORD,qpic // 微信
-DOMAIN-KEYWORD,qlogo // 微信
-
-DOMAIN-KEYWORD,qq.com // QQ
-DOMAIN-KEYWORD,qzone // QQ
-DOMAIN-KEYWORD,qqmail // QQ
-DOMAIN-KEYWORD,idqqimg // QQ
-DOMAIN-KEYWORD,gtimg // QQ
-DOMAIN-KEYWORD,qpic // QQ
-DOMAIN-KEYWORD,qlogo // QQ
-
-DOMAIN-KEYWORD,alibaba // 阿里巴巴
-DOMAIN-KEYWORD,aliyun // 阿里巴巴
-DOMAIN-KEYWORD,alicdn // 阿里巴巴
-DOMAIN-KEYWORD,dingtalk // 阿里巴巴
-DOMAIN-KEYWORD,youku // 阿里巴巴
-DOMAIN-KEYWORD,amap.com // 阿里巴巴
-DOMAIN-KEYWORD,autonavi // 阿里巴巴
-DOMAIN-KEYWORD,ele.me // 阿里巴巴
-DOMAIN-KEYWORD,1688.com // 阿里巴巴
-
-DOMAIN-KEYWORD,taobao // 淘寶
-DOMAIN-KEYWORD,tbcdn // 淘寶
-DOMAIN-KEYWORD,alicdn // 淘寶
-DOMAIN-KEYWORD,mmstat // 淘寶
-
-DOMAIN-KEYWORD,tmall // 天貓
-
-DOMAIN-KEYWORD,alipay // 支付寶
-DOMAIN-KEYWORD,antgroup // 支付寶
-
-DOMAIN-KEYWORD,xianyu // 閒魚
-DOMAIN-KEYWORD,goofish // 閒魚
-
-DOMAIN-KEYWORD,jd.com // 京東
-DOMAIN-KEYWORD,jdcdn // 京東
-DOMAIN-KEYWORD,jdcloud // 京東
-DOMAIN-KEYWORD,jdpay // 京東
-DOMAIN-KEYWORD,360buy // 京東
-
-DOMAIN-KEYWORD,pinduoduo // 拼多多
-DOMAIN-KEYWORD,yangkeduo // 拼多多
-DOMAIN-KEYWORD,pddpic // 拼多多
-
-DOMAIN-KEYWORD,meituan // 美團
-DOMAIN-KEYWORD,dianping // 美團
-DOMAIN-KEYWORD,dpfile // 美團
-DOMAIN-KEYWORD,sankuai // 美團
-DOMAIN-KEYWORD,maoyan // 美團
-
-DOMAIN-KEYWORD,kuaishou // 快手
-DOMAIN-KEYWORD,gifshow // 快手
-DOMAIN-KEYWORD,yximgs // 快手
-DOMAIN-KEYWORD,ksyun // 快手
-DOMAIN-KEYWORD,kwai // 快手
-
-DOMAIN-KEYWORD,xiaohongshu // 小紅書
-DOMAIN-KEYWORD,xhscdn // 小紅書
-DOMAIN-KEYWORD,xhslink // 小紅書
-DOMAIN-KEYWORD,xingin // 小紅書
-
-DOMAIN-KEYWORD,netease // 網易
-DOMAIN-KEYWORD,163.com // 網易
-DOMAIN-KEYWORD,126.com // 網易
-DOMAIN-KEYWORD,127.net // 網易
-DOMAIN-KEYWORD,163yun // 網易
-DOMAIN-KEYWORD,youdao // 網易
-DOMAIN-KEYWORD,lofter // 網易
-
-DOMAIN-KEYWORD,baidu // 百度
-DOMAIN-KEYWORD,bdstatic // 百度
-DOMAIN-KEYWORD,bdimg // 百度
-DOMAIN-KEYWORD,bcebos // 百度
-DOMAIN-KEYWORD,hao123 // 百度
-
 DOMAIN-SUFFIX,gomicx.net // 粵漫社
 DOMAIN-SUFFIX,dotmu.net // 飄雪
 DOMAIN-SUFFIX,dranime.net // 飄雪
@@ -138,4 +21,191 @@ DOMAIN-SUFFIX,subhd.tv // subhd.tv
 DOMAIN-SUFFIX,zimuku.org // 字幕库
 DOMAIN-SUFFIX,cmpassport.com // 中国移动的官方服务
 DOMAIN-SUFFIX,xlppc.svc
-
+# 字節跳動
+DOMAIN-KEYWORD,bytedance
+DOMAIN-KEYWORD,zijieapi
+DOMAIN-KEYWORD,snssdk
+DOMAIN-KEYWORD,pstatp
+DOMAIN-KEYWORD,bytecdn
+DOMAIN-KEYWORD,byteimg
+DOMAIN-KEYWORD,zjcdn
+DOMAIN-KEYWORD,toutiao
+DOMAIN-KEYWORD,xigua
+DOMAIN-KEYWORD,feishu
+DOMAIN-KEYWORD,doubao
+DOMAIN-KEYWORD,volcengine
+# 抖音
+DOMAIN-KEYWORD,douyin
+DOMAIN-KEYWORD,amemv
+DOMAIN-KEYWORD,aweme
+DOMAIN-KEYWORD,ecombdapi
+DOMAIN-KEYWORD,jinritemai
+DOMAIN-KEYWORD,douyinec
+DOMAIN-KEYWORD,douyinpay
+# 騰訊
+DOMAIN-KEYWORD,tencent
+DOMAIN-KEYWORD,gtimg
+DOMAIN-KEYWORD,qpic
+DOMAIN-KEYWORD,qlogo
+DOMAIN-KEYWORD,qcloud
+DOMAIN-KEYWORD,dnspod
+# 微信
+DOMAIN-KEYWORD,weixin
+DOMAIN-KEYWORD,wechat
+DOMAIN-KEYWORD,wx.qq.com
+DOMAIN-KEYWORD,tenpay
+# QQ
+DOMAIN-KEYWORD,qq.com
+DOMAIN-KEYWORD,qzone
+DOMAIN-KEYWORD,qqmail
+DOMAIN-KEYWORD,idqqimg
+# 阿里巴巴
+DOMAIN-KEYWORD,alibaba
+DOMAIN-KEYWORD,aliyun
+DOMAIN-KEYWORD,alicdn
+DOMAIN-KEYWORD,dingtalk
+DOMAIN-KEYWORD,youku
+DOMAIN-KEYWORD,amap.com
+DOMAIN-KEYWORD,autonavi
+DOMAIN-KEYWORD,ele.me
+DOMAIN-KEYWORD,1688.com
+# 淘寶/天貓/支付寶/閒魚
+DOMAIN-KEYWORD,taobao
+DOMAIN-KEYWORD,tbcdn
+DOMAIN-KEYWORD,mmstat
+DOMAIN-KEYWORD,tmall
+DOMAIN-KEYWORD,alipay
+DOMAIN-KEYWORD,antgroup
+DOMAIN-KEYWORD,xianyu
+DOMAIN-KEYWORD,goofish
+# 京東
+DOMAIN-KEYWORD,jd.com
+DOMAIN-KEYWORD,jdcdn
+DOMAIN-KEYWORD,jdcloud
+DOMAIN-KEYWORD,jdpay
+DOMAIN-KEYWORD,360buy
+DOMAIN-KEYWORD,daojia
+DOMAIN-KEYWORD,jdl.cn
+# 拼多多
+DOMAIN-KEYWORD,pinduoduo
+DOMAIN-KEYWORD,yangkeduo
+DOMAIN-KEYWORD,pddpic
+# 美團
+DOMAIN-KEYWORD,meituan
+DOMAIN-KEYWORD,dianping
+DOMAIN-KEYWORD,dpfile
+DOMAIN-KEYWORD,sankuai
+DOMAIN-KEYWORD,maoyan
+# 快手
+DOMAIN-KEYWORD,kuaishou
+DOMAIN-KEYWORD,gifshow
+DOMAIN-KEYWORD,yximgs
+DOMAIN-KEYWORD,ksyun
+DOMAIN-KEYWORD,kwai
+DOMAIN-KEYWORD,kwaishop
+DOMAIN-KEYWORD,kwaixiaodian
+# 小紅書
+DOMAIN-KEYWORD,xiaohongshu
+DOMAIN-KEYWORD,xhscdn
+DOMAIN-KEYWORD,xhslink
+DOMAIN-KEYWORD,xingin
+# 網易
+DOMAIN-KEYWORD,netease
+DOMAIN-KEYWORD,163.com
+DOMAIN-KEYWORD,126.com
+DOMAIN-KEYWORD,127.net
+DOMAIN-KEYWORD,163yun
+DOMAIN-KEYWORD,youdao
+DOMAIN-KEYWORD,lofter
+DOMAIN-KEYWORD,yanxuan
+# 百度
+DOMAIN-KEYWORD,baidu
+DOMAIN-KEYWORD,bdstatic
+DOMAIN-KEYWORD,bdimg
+DOMAIN-KEYWORD,bcebos
+DOMAIN-KEYWORD,hao123
+# 蘋果
+DOMAIN-KEYWORD,apple.com
+DOMAIN-KEYWORD,apple.cn
+DOMAIN-KEYWORD,icloud
+DOMAIN-KEYWORD,mzstatic
+DOMAIN-KEYWORD,aaplimg
+DOMAIN-KEYWORD,cdn-apple
+DOMAIN-KEYWORD,apple-dns
+DOMAIN-KEYWORD,apple-cloudkit
+DOMAIN-KEYWORD,apple-mapkit
+DOMAIN-KEYWORD,itunes
+DOMAIN-KEYWORD,appstore
+# 國內電商
+DOMAIN-KEYWORD,suning
+DOMAIN-KEYWORD,vip.com
+DOMAIN-KEYWORD,vpimg
+DOMAIN-KEYWORD,dewu
+DOMAIN-KEYWORD,poizon
+DOMAIN-KEYWORD,dangdang
+DOMAIN-KEYWORD,ddimg
+DOMAIN-KEYWORD,gome
+DOMAIN-KEYWORD,gomein
+DOMAIN-KEYWORD,mogujie
+DOMAIN-KEYWORD,mogucdn
+DOMAIN-KEYWORD,beibei
+DOMAIN-KEYWORD,zhe800
+DOMAIN-KEYWORD,juanpi
+DOMAIN-KEYWORD,yhd.com
+DOMAIN-KEYWORD,kaola
+DOMAIN-KEYWORD,ymatou
+DOMAIN-KEYWORD,jumei
+DOMAIN-KEYWORD,youpin
+DOMAIN-KEYWORD,xiaomi
+DOMAIN-KEYWORD,vmall
+DOMAIN-KEYWORD,huawei
+DOMAIN-KEYWORD,smzdm
+DOMAIN-KEYWORD,fanli
+DOMAIN-KEYWORD,bilibili
+DOMAIN-KEYWORD,hdslb
+DOMAIN-KEYWORD,weibo
+DOMAIN-KEYWORD,zhuanzhuan
+DOMAIN-KEYWORD,aihuishou
+DOMAIN-KEYWORD,huishoubao
+DOMAIN-KEYWORD,zhaoliangji
+DOMAIN-KEYWORD,duozhuayu
+DOMAIN-KEYWORD,kongfz
+DOMAIN-KEYWORD,paipai
+DOMAIN-KEYWORD,elemecdn
+DOMAIN-KEYWORD,freshippo
+DOMAIN-KEYWORD,100.me
+DOMAIN-KEYWORD,pupumall
+DOMAIN-KEYWORD,benlai
+DOMAIN-KEYWORD,yonghui
+DOMAIN-KEYWORD,qdama
+DOMAIN-KEYWORD,samsclub
+DOMAIN-KEYWORD,costco
+DOMAIN-KEYWORD,imdada
+DOMAIN-KEYWORD,maicai
+DOMAIN-KEYWORD,tuhu
+DOMAIN-KEYWORD,alihealth
+DOMAIN-KEYWORD,jianke
+DOMAIN-KEYWORD,111.com.cn
+DOMAIN-KEYWORD,jiuxian
+DOMAIN-KEYWORD,haiziwang
+DOMAIN-KEYWORD,secoo
+DOMAIN-KEYWORD,youzan
+DOMAIN-KEYWORD,weimob
+DOMAIN-KEYWORD,dianxiaomi
+# 支付/物流
+DOMAIN-KEYWORD,unionpay
+DOMAIN-KEYWORD,95516
+DOMAIN-KEYWORD,lakala
+DOMAIN-KEYWORD,cainiao
+DOMAIN-KEYWORD,sf-express
+DOMAIN-KEYWORD,zto.com
+DOMAIN-KEYWORD,yto.net
+DOMAIN-KEYWORD,sto.cn
+DOMAIN-KEYWORD,yundaex
+DOMAIN-KEYWORD,jtexpress
+DOMAIN-KEYWORD,ems.com.cn
+DOMAIN-KEYWORD,chinapost
+DOMAIN-KEYWORD,deppon
+DOMAIN-KEYWORD,best-inc
+DOMAIN-KEYWORD,kuaidi100
+DOMAIN-KEYWORD,kdniao
