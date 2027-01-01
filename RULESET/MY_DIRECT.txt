@@ -38,6 +38,7 @@ DOMAIN-KEYWORD,xigua // 字節跳動
 DOMAIN-KEYWORD,feishu // 字節跳動
 DOMAIN-KEYWORD,doubao // 字節跳動
 DOMAIN-KEYWORD,volcengine // 字節跳動
+DOMAIN-KEYWORD,ecombdapi // 字節跳動
 DOMAIN-KEYWORD,douyin // 抖音
 DOMAIN-KEYWORD,amemv // 抖音
 DOMAIN-KEYWORD,aweme // 抖音
