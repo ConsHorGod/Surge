@@ -30,14 +30,14 @@ DOMAIN-SUFFIX,pglstatp-toutiao.com
 DOMAIN-SUFFIX,pglstatp-toutiao-b.com
 DOMAIN-SUFFIX,pglstatp-sdk-toutiao.com
 DOMAIN-SUFFIX,pglstatp-snssdk-toutiao.com
-DOMAIN-zlink.ugsdk.cn
-DOMAIN-p3-ad-sign.byteimg.com
-DOMAIN-p6-ad-sign.byteimg.com
-DOMAIN-p9-ad-sign.byteimg.com
-DOMAIN-ads3-normal.zijieapi.com
-DOMAIN-ads3-normal-hl.zijieapi.com
-DOMAIN-ads5-normal.zijieapi.com
-DOMAIN-ads5-normal-hl.zijieapi.com
+DOMAIN,zlink.ugsdk.cn
+DOMAIN,p3-ad-sign.byteimg.com
+DOMAIN,p6-ad-sign.byteimg.com
+DOMAIN,p9-ad-sign.byteimg.com
+DOMAIN,ads3-normal.zijieapi.com
+DOMAIN,ads3-normal-hl.zijieapi.com
+DOMAIN,ads5-normal.zijieapi.com
+DOMAIN,ads5-normal-hl.zijieapi.com
 #===== Telegram 屏蔽QUIC，强制TCP（避免UDP被限速）=====
 AND,((DOMAIN-SUFFIX,telegram.org),(NETWORK,UDP))
 AND,((DOMAIN-SUFFIX,t.me),(NETWORK,UDP))
